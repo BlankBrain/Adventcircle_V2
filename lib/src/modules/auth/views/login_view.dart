@@ -22,19 +22,12 @@ class LoginView extends GetView<AuthController> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                // Logo
-                Container(
-                  width: 100,
-                  height: 100,
-                  decoration: BoxDecoration(
-                    color: AppColors.primary,
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: const Icon(
-                    Icons.circle,
-                    size: 50,
-                    color: Colors.white,
-                  ),
+                // AdventCircle Logo
+                Image.asset(
+                  'assets/images/adventcircle_logo_3x.png',
+                  width: 120,
+                  height: 120,
+                  fit: BoxFit.contain,
                 ),
                 const SizedBox(height: 32),
                 const Text(

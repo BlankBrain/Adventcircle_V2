@@ -30,19 +30,12 @@ class _SplashViewState extends State<SplashView> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // Logo placeholder
-            Container(
-              width: 120,
+            // AdventCircle Logo
+            Image.asset(
+              'assets/images/adventcircle_logo_with_text.png',
+              width: 200,
               height: 120,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: const Icon(
-                Icons.circle,
-                size: 60,
-                color: AppColors.primary,
-              ),
+              fit: BoxFit.contain,
             ),
             const SizedBox(height: 24),
             const Text(

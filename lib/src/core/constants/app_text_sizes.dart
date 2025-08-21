@@ -36,6 +36,11 @@ class AppTextSizes {
   static const double letterSpacingWider = 1.0;
   static const double letterSpacingWidest = 1.5;
   
+  // Convenience getters for common text styles
+  static TextStyle get medium => bodyMedium;
+  static TextStyle get large => bodyLarge;
+  static TextStyle get small => bodySmall;
+
   // Text styles
   static const TextStyle displayLarge = TextStyle(
     fontSize: sizeDisplay,

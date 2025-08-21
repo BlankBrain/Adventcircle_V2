@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import '../../../../core/app_export.dart';
 import 'navigation_badge.dart';
 
@@ -68,7 +67,6 @@ class TabIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final effectiveActiveColor = activeColor ?? AppColors.primary;
     final effectiveInactiveColor = inactiveColor ?? AppColors.grey;
     
@@ -77,9 +75,13 @@ class TabIcon extends StatelessWidget {
       borderRadius: AppSpacings.borderRadiusSm,
       child: AnimatedContainer(
         duration: animationDuration,
+        constraints: const BoxConstraints(
+          minHeight: 40.0,
+          maxHeight: 65.0,
+        ),
         padding: EdgeInsets.symmetric(
-          horizontal: AppSpacings.xs,
-          vertical: AppSpacings.xxs,
+          horizontal: AppSpacings.xxs,
+          vertical: 2.0,
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -128,14 +130,15 @@ class TabIcon extends StatelessWidget {
             ),
             // Label
             if (showLabel) ...[
-              SizedBox(height: AppSpacings.xxs),
+              SizedBox(height: 2.0),
               AnimatedDefaultTextStyle(
                 duration: animationDuration,
                 style: TextStyle(
                   color: isActive ? effectiveActiveColor : effectiveInactiveColor,
                   fontSize: labelSize,
                   fontWeight: isActive ? FontWeight.w600 : FontWeight.normal,
-                  height: 1.2,
+                  height: 1.0,
+                  letterSpacing: -0.2,
                 ),
                 child: Text(
                   label,

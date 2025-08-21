@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../../../core/app_export.dart';
+import '../../../../../models/remote_response/post_model.dart';
 import 'post_header.dart';
 import 'post_content.dart';
 import 'post_actions.dart';
@@ -47,6 +48,7 @@ class PostCard extends StatelessWidget {
   final String? videoUrl;
   final String? videoThumbnail;
   final Map<String, String>? linkPreview; // {title, description, image, url}
+  final PostModel? postModel; // For enhanced rendering
   
   // Action properties
   final int likeCount;
@@ -78,6 +80,7 @@ class PostCard extends StatelessWidget {
     this.videoUrl,
     this.videoThumbnail,
     this.linkPreview,
+    this.postModel,
     required this.likeCount,
     required this.commentCount,
     required this.shareCount,
@@ -91,6 +94,66 @@ class PostCard extends StatelessWidget {
     this.margin,
     this.onCardTap,
   }) : super(key: key);
+
+  /// Simplified constructor that accepts a PostModel
+  factory PostCard.fromModel({
+    Key? key,
+    required PostModel post,
+    VoidCallback? onMenuTap,
+    VoidCallback? onUserTap,
+    VoidCallback? onLike,
+    VoidCallback? onComment,
+    VoidCallback? onShare,
+    VoidCallback? onPrayer,
+    EdgeInsets? margin,
+    VoidCallback? onCardTap,
+  }) {
+    return PostCard(
+      key: key,
+      userAvatar: post.user?.profileImage ?? '',
+      userName: post.user?.fullName ?? 'Unknown User',
+      isVerified: post.user?.role == UserRole.pastor || post.user?.role == UserRole.leader,
+      timestamp: _formatTimestamp(post.createdAt),
+      location: post.user?.churchName,
+      content: post.content,
+      images: post.images,
+      videoUrl: post.videoUrl,
+      postModel: post,
+      likeCount: post.likesCount,
+      commentCount: post.commentsCount,
+      shareCount: post.sharesCount,
+      isLiked: post.isLiked,
+      isPrayerPost: post.type == PostType.prayer,
+      onMenuTap: onMenuTap,
+      onUserTap: onUserTap,
+      onLike: onLike,
+      onComment: onComment,
+      onShare: onShare,
+      onPrayer: onPrayer,
+      margin: margin,
+      onCardTap: onCardTap,
+    );
+  }
+
+  /// Format timestamp for display
+  static String _formatTimestamp(DateTime? dateTime) {
+    if (dateTime == null) return 'Just now';
+    
+    final now = DateTime.now();
+    final difference = now.difference(dateTime);
+    
+    if (difference.inMinutes < 1) {
+      return 'Just now';
+    } else if (difference.inHours < 1) {
+      return '${difference.inMinutes}m ago';
+    } else if (difference.inDays < 1) {
+      return '${difference.inHours}h ago';
+    } else if (difference.inDays < 7) {
+      return '${difference.inDays}d ago';
+    } else {
+      return '${dateTime.day}/${dateTime.month}/${dateTime.year}';
+    }
+  }
   
   @override
   Widget build(BuildContext context) {
@@ -144,6 +207,7 @@ class PostCard extends StatelessWidget {
                       videoUrl: videoUrl,
                       videoThumbnail: videoThumbnail,
                       linkPreview: linkPreview,
+                      postModel: postModel,
                     ),
                   
                   // Divider

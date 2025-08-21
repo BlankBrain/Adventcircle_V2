@@ -10,7 +10,7 @@ class AuthController extends GetxController {
       // TODO: Implement actual login logic
       await Future.delayed(const Duration(seconds: 2));
       isAuthenticated.value = true;
-      Get.offAllNamed('/home');
+      Get.offAllNamed('/community');
     } catch (e) {
       Get.snackbar('Error', 'Login failed');
     } finally {

@@ -1,5 +1,3 @@
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import '../../../../core/app_export.dart';
 import 'tab_icon.dart';
 
@@ -63,11 +61,10 @@ class CustomBottomNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final effectiveBackgroundColor = backgroundColor ?? AppColors.surface;
     final effectiveActiveColor = activeColor ?? AppColors.primary;
     final effectiveInactiveColor = inactiveColor ?? AppColors.grey;
-    final effectiveHeight = height ?? (showLabels ? 65.0 : 56.0);
+    final effectiveHeight = height ?? (showLabels ? 75.0 : 60.0);
 
     // Tab items configuration
     final tabItems = [
@@ -112,6 +109,7 @@ class CustomBottomNavBar extends StatelessWidget {
       ),
       child: SafeArea(
         top: false,
+        minimum: EdgeInsets.only(bottom: 4.0),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: List.generate(
@@ -121,8 +119,8 @@ class CustomBottomNavBar extends StatelessWidget {
                 color: Colors.transparent,
                 child: InkWell(
                   onTap: () => onTap(index),
-                  splashColor: effectiveActiveColor.withOpacity(0.1),
-                  highlightColor: effectiveActiveColor.withOpacity(0.05),
+                  splashColor: effectiveActiveColor.withValues(alpha: 0.1),
+                  highlightColor: effectiveActiveColor.withValues(alpha: 0.05),
                   child: Semantics(
                     selected: currentIndex == index,
                     label: '${tabItems[index].label} tab',
@@ -130,8 +128,9 @@ class CustomBottomNavBar extends StatelessWidget {
                         ? 'Currently selected' 
                         : 'Tap to navigate to ${tabItems[index].label}',
                     child: Container(
+                      height: showLabels ? 65.0 : 50.0,
                       padding: EdgeInsets.symmetric(
-                        vertical: AppSpacings.xs,
+                        vertical: 4.0,
                       ),
                       child: TabIcon(
                         iconPath: tabItems[index].iconPath,

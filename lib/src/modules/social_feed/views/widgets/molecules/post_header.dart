@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../../../core/app_export.dart';
+import '../atoms/user_avatar.dart';
 
 /// Post header widget displaying user information and menu
 /// 
@@ -43,42 +44,15 @@ class PostHeader extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // User Avatar
-        GestureDetector(
+        // User Avatar - Optimized with CachedNetworkImage
+        UserAvatar(
+          imageUrl: userAvatar,
+          name: userName,
+          size: AvatarSize.medium,
+          showBorder: true,
+          borderColor: AppColors.divider,
+          borderWidth: 0.5,
           onTap: onUserTap,
-          child: Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              border: Border.all(
-                color: AppColors.divider,
-                width: 0.5,
-              ),
-            ),
-            child: ClipOval(
-              child: CachedNetworkImage(
-                imageUrl: userAvatar,
-                fit: BoxFit.cover,
-                placeholder: (context, url) => Container(
-                  color: AppColors.greyLight,
-                  child: const Icon(
-                    Icons.person,
-                    color: AppColors.grey,
-                    size: 20,
-                  ),
-                ),
-                errorWidget: (context, url, error) => Container(
-                  color: AppColors.greyLight,
-                  child: const Icon(
-                    Icons.person,
-                    color: AppColors.grey,
-                    size: 20,
-                  ),
-                ),
-              ),
-            ),
-          ),
         ),
         
         const SizedBox(width: AppSpacings.sm),
