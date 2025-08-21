@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__exa-ultrathink__exa_web_search",
+      "Bash(flutter:*)",
+      "Bash(xcrun simctl list:*)",
+      "Bash(mkdir:*)",
+      "Bash(mkdir:*)",
+      "Bash(cp:*)",
+      "Bash(grep:*)",
+      "Bash(touch:*)",
+      "Bash(xcrun simctl boot:*)",
+      "Bash(open:*)"
+    ],
+    "deny": []
+  }
+}
