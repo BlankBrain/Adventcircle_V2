@@ -9,6 +9,7 @@ enum PostType {
   announcement,
   devotional,
   event,
+  job,
 }
 
 extension PostTypeExtension on PostType {
@@ -30,6 +31,8 @@ extension PostTypeExtension on PostType {
         return 'Devotional';
       case PostType.event:
         return 'Event';
+      case PostType.job:
+        return 'Job Posting';
     }
   }
   
@@ -51,6 +54,8 @@ extension PostTypeExtension on PostType {
         return Icons.menu_book_rounded;
       case PostType.event:
         return Icons.event_rounded;
+      case PostType.job:
+        return Icons.work_rounded;
     }
   }
   
@@ -72,6 +77,8 @@ extension PostTypeExtension on PostType {
         return Colors.teal;
       case PostType.event:
         return Colors.pink;
+      case PostType.job:
+        return Colors.brown;
     }
   }
   
@@ -93,6 +100,8 @@ extension PostTypeExtension on PostType {
         return PostType.devotional;
       case 'event':
         return PostType.event;
+      case 'job':
+        return PostType.job;
       default:
         return PostType.text;
     }

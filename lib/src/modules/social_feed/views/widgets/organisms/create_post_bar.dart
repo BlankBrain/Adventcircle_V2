@@ -81,7 +81,8 @@ class CreatePostBar extends StatelessWidget {
                       // User Avatar
                       UserAvatar(
                         imageUrl: userAvatar,
-                        size: 40,
+                        name: userName ?? "User",
+                        size: AvatarSize.small,
                         onTap: null, // No action on avatar in create bar
                       ),
                       SizedBox(width: AppSpacings.sm),
@@ -104,7 +105,7 @@ class CreatePostBar extends StatelessWidget {
                           child: Text(
                             placeholder,
                             style: TextStyle(
-                              fontSize: AppTextSizes.medium,
+                              fontSize: AppTextSizes.sizeMd,
                               color: AppColors.textHint,
                             ),
                           ),
@@ -205,7 +206,7 @@ class _QuickActionButton extends StatelessWidget {
             Text(
               label,
               style: TextStyle(
-                fontSize: AppTextSizes.small,
+                fontSize: AppTextSizes.sizeSm,
                 color: AppColors.textSecondary,
                 fontWeight: FontWeight.w500,
               ),

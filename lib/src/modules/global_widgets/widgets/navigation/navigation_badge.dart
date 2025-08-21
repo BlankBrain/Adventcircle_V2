@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import '../../../../core/app_export.dart';
 
 /// NavigationBadge - Reusable badge counter widget for cart/notifications

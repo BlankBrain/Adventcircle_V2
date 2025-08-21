@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../../core/app_export.dart';
+import '../../../../../models/remote_response/post_model.dart';
+import '../media/media_gallery.dart';
 
 /// Post content widget for displaying text, images, videos, and link previews
 /// 
@@ -29,6 +31,7 @@ class PostContent extends StatefulWidget {
   final String? videoUrl;
   final String? videoThumbnail;
   final Map<String, String>? linkPreview;
+  final PostModel? postModel; // For enhanced rendering based on post type
   
   const PostContent({
     Key? key,
@@ -37,6 +40,7 @@ class PostContent extends StatefulWidget {
     this.videoUrl,
     this.videoThumbnail,
     this.linkPreview,
+    this.postModel,
   }) : super(key: key);
   
   @override
@@ -89,6 +93,12 @@ class _PostContentState extends State<PostContent> {
   
   Widget _buildTextContent() {
     final text = widget.content!;
+    
+    // Special handling for job posts
+    if (widget.postModel?.type == PostType.job) {
+      return _buildJobPostContent(text);
+    }
+    
     final needsExpansion = text.length > _maxCharacters;
     
     if (!needsExpansion) {
@@ -97,7 +107,7 @@ class _PostContentState extends State<PostContent> {
         style: const TextStyle(
           fontSize: 14,
           color: AppColors.textPrimary,
-          height: 1.4,
+          height: 1.5,
         ),
       );
     }
@@ -110,7 +120,7 @@ class _PostContentState extends State<PostContent> {
           style: const TextStyle(
             fontSize: 14,
             color: AppColors.textPrimary,
-            height: 1.4,
+            height: 1.5,
           ),
         ),
         const SizedBox(height: 4),
@@ -132,138 +142,210 @@ class _PostContentState extends State<PostContent> {
       ],
     );
   }
-  
-  Widget _buildImageContent() {
-    final imageCount = widget.images!.length;
-    
-    if (imageCount == 1) {
-      return _buildSingleImage(widget.images![0]);
-    } else if (imageCount == 2) {
-      return _buildTwoImages();
-    } else if (imageCount == 3) {
-      return _buildThreeImages();
-    } else {
-      return _buildMultipleImages();
-    }
-  }
-  
-  Widget _buildSingleImage(String imageUrl) {
-    return AspectRatio(
-      aspectRatio: 16 / 9,
-      child: CachedNetworkImage(
-        imageUrl: imageUrl,
-        fit: BoxFit.cover,
-        placeholder: (context, url) => Container(
-          color: AppColors.greyLight,
-          child: const Center(
-            child: CircularProgressIndicator(
-              strokeWidth: 2,
-              valueColor: AlwaysStoppedAnimation<Color>(AppColors.primary),
-            ),
-          ),
-        ),
-        errorWidget: (context, url, error) => Container(
-          color: AppColors.greyLight,
-          child: const Icon(
-            Icons.image_not_supported,
-            color: AppColors.grey,
-            size: 48,
-          ),
+
+  Widget _buildJobPostContent(String text) {
+    return Container(
+      padding: const EdgeInsets.all(AppSpacings.sm),
+      margin: const EdgeInsets.symmetric(horizontal: AppSpacings.xs),
+      decoration: BoxDecoration(
+        color: AppColors.primary.withOpacity(0.05),
+        borderRadius: AppSpacings.borderRadiusSm,
+        border: Border.all(
+          color: AppColors.primary.withOpacity(0.1),
+          width: 1,
         ),
       ),
-    );
-  }
-  
-  Widget _buildTwoImages() {
-    return SizedBox(
-      height: 200,
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(
-            child: _buildImageWithPadding(widget.images![0], 0, 2, 0, 0),
-          ),
-          Expanded(
-            child: _buildImageWithPadding(widget.images![1], 2, 0, 0, 0),
-          ),
-        ],
-      ),
-    );
-  }
-  
-  Widget _buildThreeImages() {
-    return SizedBox(
-      height: 200,
-      child: Row(
-        children: [
-          Expanded(
-            flex: 2,
-            child: _buildImageWithPadding(widget.images![0], 0, 2, 0, 0),
-          ),
-          Expanded(
-            child: Column(
-              children: [
-                Expanded(
-                  child: _buildImageWithPadding(widget.images![1], 2, 0, 0, 2),
+          // Job post type indicator
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacings.xs,
+                  vertical: 4,
                 ),
-                Expanded(
-                  child: _buildImageWithPadding(widget.images![2], 2, 0, 2, 0),
+                decoration: BoxDecoration(
+                  color: AppColors.primary,
+                  borderRadius: AppSpacings.borderRadiusXs,
                 ),
-              ],
-            ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      Icons.work_rounded,
+                      size: 14,
+                      color: Colors.white,
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      'Job Opening',
+                      style: const TextStyle(
+                        fontSize: 11,
+                        color: Colors.white,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const Spacer(),
+              if (widget.postModel?.metadata?['jobType'] != null)
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacings.xs,
+                    vertical: 2,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColors.secondary.withOpacity(0.1),
+                    borderRadius: AppSpacings.borderRadiusXs,
+                    border: Border.all(
+                      color: AppColors.secondary.withOpacity(0.3),
+                    ),
+                  ),
+                  child: Text(
+                    widget.postModel!.metadata!['jobType'].toString().toUpperCase(),
+                    style: TextStyle(
+                      fontSize: 10,
+                      color: AppColors.secondary,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+            ],
           ),
-        ],
-      ),
-    );
-  }
-  
-  Widget _buildMultipleImages() {
-    return SizedBox(
-      height: 200,
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              children: [
-                Expanded(
-                  child: _buildImageWithPadding(widget.images![0], 0, 2, 0, 2),
+          const SizedBox(height: AppSpacings.sm),
+          
+          // Job content with better formatting
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                _isExpanded || text.length <= _maxCharacters * 2 ? text : '${text.substring(0, _maxCharacters * 2)}...',
+                style: const TextStyle(
+                  fontSize: 14,
+                  color: AppColors.textPrimary,
+                  height: 1.5,
                 ),
-                Expanded(
-                  child: _buildImageWithPadding(widget.images![1], 0, 2, 2, 0),
-                ),
-              ],
-            ),
-          ),
-          Expanded(
-            child: Column(
-              children: [
-                Expanded(
-                  child: _buildImageWithPadding(widget.images![2], 2, 0, 0, 2),
-                ),
-                Expanded(
-                  child: Stack(
-                    children: [
-                      _buildImageWithPadding(widget.images![3], 2, 0, 2, 0),
-                      if (widget.images!.length > 4)
-                        Container(
-                          margin: const EdgeInsets.fromLTRB(2, 2, 0, 0),
-                          decoration: BoxDecoration(
-                            color: Colors.black.withOpacity(0.6),
-                          ),
-                          child: Center(
-                            child: Text(
-                              '+${widget.images!.length - 4}',
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 24,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
-                        ),
-                    ],
+              ),
+              if (text.length > _maxCharacters * 2) ...[
+                const SizedBox(height: 4),
+                GestureDetector(
+                  onTap: () {
+                    setState(() {
+                      _isExpanded = !_isExpanded;
+                    });
+                  },
+                  child: Text(
+                    _isExpanded ? 'Show Less' : 'View Full Details',
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: AppColors.primary,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
               ],
+            ],
+          ),
+          
+          // Job metadata if available
+          if (widget.postModel?.metadata != null) ...[
+            const SizedBox(height: AppSpacings.sm),
+            _buildJobMetadata(),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildJobMetadata() {
+    final metadata = widget.postModel!.metadata!;
+    
+    return Container(
+      padding: const EdgeInsets.all(AppSpacings.xs),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: AppSpacings.borderRadiusXs,
+        border: Border.all(
+          color: AppColors.divider,
+          width: 0.5,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (metadata['location'] != null)
+            _buildMetadataRow(
+              Icons.location_on_rounded,
+              'Location',
+              metadata['location'].toString(),
+            ),
+          if (metadata['department'] != null)
+            _buildMetadataRow(
+              Icons.business_rounded,
+              'Department',
+              metadata['department'].toString(),
+            ),
+          if (metadata['salary'] != null)
+            _buildMetadataRow(
+              Icons.attach_money_rounded,
+              'Salary',
+              metadata['salary'].toString(),
+            ),
+          if (metadata['hoursPerWeek'] != null)
+            _buildMetadataRow(
+              Icons.schedule_rounded,
+              'Hours/Week',
+              '${metadata['hoursPerWeek']} hours',
+            ),
+          if (metadata['contactEmail'] != null)
+            _buildMetadataRow(
+              Icons.email_rounded,
+              'Contact',
+              metadata['contactEmail'].toString(),
+              isClickable: true,
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildMetadataRow(
+    IconData icon,
+    String label,
+    String value, {
+    bool isClickable = false,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 2),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(
+            icon,
+            size: 14,
+            color: AppColors.primary.withOpacity(0.7),
+          ),
+          const SizedBox(width: 6),
+          Text(
+            '$label:',
+            style: const TextStyle(
+              fontSize: 12,
+              color: AppColors.textSecondary,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+          const SizedBox(width: 4),
+          Expanded(
+            child: Text(
+              value,
+              style: TextStyle(
+                fontSize: 12,
+                color: isClickable ? AppColors.primary : AppColors.textPrimary,
+                fontWeight: FontWeight.w400,
+              ),
             ),
           ),
         ],
@@ -271,32 +353,20 @@ class _PostContentState extends State<PostContent> {
     );
   }
   
-  Widget _buildImageWithPadding(
-    String imageUrl,
-    double left,
-    double right,
-    double top,
-    double bottom,
-  ) {
-    return Container(
-      margin: EdgeInsets.fromLTRB(left, top, right, bottom),
-      child: CachedNetworkImage(
-        imageUrl: imageUrl,
-        fit: BoxFit.cover,
-        placeholder: (context, url) => Container(
-          color: AppColors.greyLight,
-        ),
-        errorWidget: (context, url, error) => Container(
-          color: AppColors.greyLight,
-          child: const Icon(
-            Icons.image_not_supported,
-            color: AppColors.grey,
-            size: 24,
-          ),
-        ),
+  Widget _buildImageContent() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacings.xs),
+      child: MediaGallery(
+        imageUrls: widget.images!,
+        maxHeight: 400,
+        heroTag: widget.postModel?.id != null ? 'post_${widget.postModel!.id}' : null,
+        onImageTap: (index) {
+          // Handle image tap if needed
+        },
       ),
     );
   }
+  
   
   Widget _buildVideoContent() {
     return Stack(
