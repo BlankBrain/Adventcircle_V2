@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../models/remote_response/post_model.dart';
 import '../../../models/remote_response/user_model.dart';
@@ -274,48 +275,42 @@ class CommunityController extends GetxController {
         firstName: 'Sarah',
         lastName: 'Johnson',
         email: 'sarah.johnson@email.com',
-        profileImageUrl: 'https://i.pravatar.cc/150?img=1',
-        isVerified: true,
+        profileImage: 'https://i.pravatar.cc/150?img=1',
       ),
       UserModel(
         id: 'user_2',
         firstName: 'Michael',
         lastName: 'Brown',
         email: 'michael.brown@email.com',
-        profileImageUrl: 'https://i.pravatar.cc/150?img=2',
-        isVerified: false,
+        profileImage: 'https://i.pravatar.cc/150?img=2',
       ),
       UserModel(
         id: 'user_3',
         firstName: 'Emily',
         lastName: 'Davis',
         email: 'emily.davis@email.com',
-        profileImageUrl: 'https://i.pravatar.cc/150?img=3',
-        isVerified: true,
+        profileImage: 'https://i.pravatar.cc/150?img=3',
       ),
       UserModel(
         id: 'user_4',
         firstName: 'Pastor',
         lastName: 'Williams',
         email: 'pastor.williams@church.com',
-        profileImageUrl: 'https://i.pravatar.cc/150?img=4',
-        isVerified: true,
+        profileImage: 'https://i.pravatar.cc/150?img=4',
       ),
       UserModel(
         id: 'user_5',
         firstName: 'Jennifer',
         lastName: 'Miller',
         email: 'jennifer.miller@email.com',
-        profileImageUrl: 'https://i.pravatar.cc/150?img=5',
-        isVerified: false,
+        profileImage: 'https://i.pravatar.cc/150?img=5',
       ),
       UserModel(
         id: 'user_6',
         firstName: 'David',
         lastName: 'Wilson',
         email: 'david.wilson@email.com',
-        profileImageUrl: 'https://i.pravatar.cc/150?img=6',
-        isVerified: true,
+        profileImage: 'https://i.pravatar.cc/150?img=6',
       ),
     ];
   }
